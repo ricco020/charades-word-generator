@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports Charades: 40 sports to act out, random draw and printable cards</title>
+<meta name="description" content="Free sports charades generator: 40 sports to act out without words (curling, fencing, pole vault, sumo, trampoline...), drawn at random with no repeats, plus a printable card sheet for class or a party.">
+<link rel="canonical" href="https://ricco020.github.io/charades-word-generator/sports/">
+<style>
+:root{--ink:#231a33;--paper:#fff4e0;--acc:#e8432e;--ok:#1f8a5b;--line:#f0d9b5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(circle at 85% 0,#ffd166 0,transparent 40%);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:820px;margin:0 auto;padding:26px 16px 60px}
+h1{font:900 clamp(30px,7vw,52px)/1.05 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf8;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:18px;margin:22px 0;text-align:center}
+.word{font:900 clamp(34px,9vw,64px)/1.1 Georgia,serif;margin:18px 0;min-height:1.2em}
+button{font:700 16px monospace;padding:9px 14px;border:3px solid var(--ink);background:#fff;cursor:pointer;margin:4px}
+button.go{background:var(--acc);color:#fff}
+.score{font:700 15px monospace}
+ul.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+ul.grid li{border:2px dashed var(--ink);padding:16px 6px;text-align:center;font:700 18px Georgia,serif;background:#fffdf8}
+.app{border:3px dashed var(--acc);padding:14px;margin-top:28px;background:#ffe9d6}
+.app a,.back a{color:var(--acc);font-weight:700}
+@media print{.noprint{display:none}body{background:#fff}ul.grid li{break-inside:avoid}}
+</style>
+</head>
+<body><main class="wrap">
+<p class="noprint" style="font:600 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1 class="noprint"><em>Sports</em> charades</h1>
+<p class="noprint">Every sport has a piece of equipment and a movement everyone has seen on television, which makes sports charades fast and loud, at a party, in a PE class or during a big match on TV. Press Draw, show the screen only to the actor, and the others guess the sport. Each of the 40 words comes out once until the list is empty.</p>
+<section class="card noprint">
+<div class="word" id="w">Press Draw</div>
+<p><button class="go" id="d" type="button">Draw a sport</button> <button id="r" type="button">Start over</button> <button id="p" type="button">Print the cards</button></p>
+<p class="score" id="s">Sports left 40</p>
+</section>
+<h2 class="noprint">How to act a sport without words</h2>
+<p class="noprint">Show the equipment and the one movement that belongs to the sport: a swing and a long look at the horizon for golf, a crouch and a sweep of the arms for curling, a lunge with one straight arm for fencing, a tiny run and a huge leap for long jump. Sports are easy to guess with gestures, so they suit younger players, a PE warm-up or a winter party, and you can make them harder by asking the actor to mime the winning moment or a famous mistake instead of the plain action.</p>
+<h2>The 40 sports</h2>
+<p class="noprint">Print this page to get a sheet of cards to cut out (the buttons and explanations are left off the print).</p>
+<ul class="grid"><li>Basketball</li><li>Tennis</li><li>Soccer</li><li>Golf</li><li>Bowling</li><li>Archery</li><li>Surfing</li><li>Boxing</li><li>Skateboarding</li><li>Volleyball</li><li>Fishing</li><li>Skiing</li><li>Ping pong</li><li>Cycling</li><li>Weightlifting</li><li>Gymnastics</li><li>Fencing</li><li>Rock climbing</li><li>Diving</li><li>Hockey</li><li>Baseball</li><li>Rowing</li><li>Wrestling</li><li>Badminton</li><li>Figure skating</li><li>Karate</li><li>Hurdles</li><li>Long jump</li><li>Pole vault</li><li>Sumo</li><li>Kayaking</li><li>Snowboarding</li><li>Darts</li><li>Cricket</li><li>Horse riding</li><li>Roller skating</li><li>Trampoline</li><li>Dodgeball</li><li>Curling</li><li>Javelin</li></ul>
+<p class="back noprint">More themes: <a href="../">the charades word generator with animals, actions and food</a>, <a href="../jobs/">job charades</a> or <a href="../emotions/">emotion charades</a> for older players.</p>
+<div class="app noprint"><strong>Playing with one phone?</strong> These 40 sports are the Sports deck of the Charades app for Android, which runs the game in a pass-the-phone format: tilt down when your team guesses right and up to pass (or tap), with a round timer and a best score per deck. Animals, Actions and Food &amp; Drink are free, with ads. Sports and 6 more decks (Jobs, Emotions, Around the House, Nature, Fantasy, Dance Moves) unlock with Pro. <a href="https://play.google.com/store/apps/details?id=com.play3rs.charades&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dsports-charades">Get Charades on Google Play</a>.</div>
+</main>
+<script>
+const W=["Basketball", "Tennis", "Soccer", "Golf", "Bowling", "Archery", "Surfing", "Boxing", "Skateboarding", "Volleyball", "Fishing", "Skiing", "Ping pong", "Cycling", "Weightlifting", "Gymnastics", "Fencing", "Rock climbing", "Diving", "Hockey", "Baseball", "Rowing", "Wrestling", "Badminton", "Figure skating", "Karate", "Hurdles", "Long jump", "Pole vault", "Sumo", "Kayaking", "Snowboarding", "Darts", "Cricket", "Horse riding", "Roller skating", "Trampoline", "Dodgeball", "Curling", "Javelin"];
+let left=[];
+const $=id=>document.getElementById(id);
+function reset(){left=W.slice();$("w").textContent="Press Draw";$("s").textContent="Sports left "+left.length}
+$("d").onclick=()=>{if(!left.length){$("w").textContent="All 40 done";return}const i=Math.floor(Math.random()*left.length);$("w").textContent=left.splice(i,1)[0];$("s").textContent="Sports left "+left.length};
+$("r").onclick=reset;$("p").onclick=()=>window.print();
+reset();
+</script>
+</body>
+</html>
